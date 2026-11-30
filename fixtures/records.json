@@ -39,6 +39,32 @@
       "by": 10
     }
   ],
+  "reference": [
+    {
+      "device": "I1",
+      "span": [
+        7,
+        8
+      ],
+      "unrestricted": [
+        7,
+        8
+      ],
+      "irradianceFit": true
+    },
+    {
+      "device": "I2",
+      "span": [
+        7,
+        8
+      ],
+      "unrestricted": [
+        4,
+        7
+      ],
+      "irradianceFit": false
+    }
+  ],
   "events": [
     {
       "device": "I1",
