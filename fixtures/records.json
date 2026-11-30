@@ -1,0 +1,110 @@
+{
+  "feedMax": 7,
+  "sources": {
+    "I1": {
+      "available": [
+        7,
+        9
+      ],
+      "slope": 2
+    },
+    "I2": {
+      "available": [
+        5,
+        7
+      ],
+      "slope": 1
+    }
+  },
+  "load": [
+    2,
+    4
+  ],
+  "storage": {
+    "accepted": [
+      0,
+      4
+    ],
+    "guaranteed": 1
+  },
+  "orders": [
+    {
+      "at": 5,
+      "cap": 7,
+      "by": 8
+    },
+    {
+      "at": 8,
+      "cap": 6,
+      "by": 10
+    }
+  ],
+  "events": [
+    {
+      "device": "I1",
+      "kind": "target",
+      "at": 5,
+      "value": 5
+    },
+    {
+      "device": "I2",
+      "kind": "target",
+      "at": 5,
+      "value": 4
+    },
+    {
+      "device": "B",
+      "kind": "accepted",
+      "at": 5,
+      "value": 4
+    },
+    {
+      "device": "I1",
+      "kind": "limit-active",
+      "at": 7,
+      "value": 5
+    },
+    {
+      "device": "B",
+      "kind": "rejected",
+      "at": 7,
+      "value": 4
+    },
+    {
+      "device": "I2",
+      "kind": "power",
+      "span": [
+        7,
+        8
+      ],
+      "value": [
+        4,
+        5
+      ]
+    },
+    {
+      "device": "feed",
+      "kind": "power",
+      "span": [
+        7,
+        8
+      ],
+      "value": [
+        6,
+        8
+      ]
+    },
+    {
+      "device": "B",
+      "kind": "absorbed",
+      "span": [
+        8,
+        9
+      ],
+      "value": [
+        1,
+        1
+      ]
+    }
+  ]
+}
