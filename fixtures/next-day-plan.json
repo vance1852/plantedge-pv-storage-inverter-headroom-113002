@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-03",
+  "description": "值班员为下一日安排的多站点馈线窗口与容量布置。时间为合成时隙（按小时解释）。baselineLimit 为发令时各机当前生效定值；缺省取已证出力区间上界。",
+  "policy": {
+    "allocation": "proportional",
+    "safetyMargin": 0.5,
+    "useGuaranteedBattery": true
+  },
+  "sites": [
+    {
+      "id": "E1",
+      "name": "东厂区一号屋顶（I1/I2 共用馈线，B 储能曾因高温拒收）",
+      "feederId": "FEED-EAST-01",
+      "load": [2, 4],
+      "storage": {
+        "id": "B-E1",
+        "accepted": [0, 4],
+        "guaranteed": 1,
+        "note": "旧许可 4 在午间被温度拒收；下一窗只按保证接纳 1 安排"
+      },
+      "inverters": [
+        { "id": "I1", "available": [7, 9], "slope": 2, "baselineLimit": 9 },
+        { "id": "I2", "available": [5, 7], "slope": 1, "baselineLimit": 7 }
+      ],
+      "windows": [
+        {
+          "id": "W-E1-noon",
+          "cap": 7,
+          "issueAt": 8,
+          "start": 11,
+          "end": 12,
+          "safetyMargin": 0,
+          "note": "对应当日 7 上限窗口的次日重演，提前 3 个时隙发令"
+        },
+        {
+          "id": "W-E1-tight",
+          "cap": 6,
+          "issueAt": 11,
+          "start": 14,
+          "end": 15,
+          "safetyMargin": 0,
+          "note": "更紧的午后窗口；期望得到 I1=5、I2=4 的容量安排"
+        },
+        {
+          "id": "W-E1-early-tight-lead",
+          "cap": 8,
+          "issueAt": 11,
+          "start": 12,
+          "end": 13,
+          "safetyMargin": 0,
+          "note": "故意只给 1 个时隙提前量，用于检验爬坡能否兑现并给出提前发令建议"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "name": "西厂区二号屋顶（三台并联逆变器，储能 C 接纳正常）",
+      "feederId": "FEED-WEST-02",
+      "load": [5, 9],
+      "storage": {
+        "id": "C-W2",
+        "accepted": [0, 6],
+        "guaranteed": 3,
+        "note": "温度正常，保证可充 3"
+      },
+      "inverters": [
+        { "id": "J1", "available": [12, 16], "slope": 3, "baselineLimit": 16 },
+        { "id": "J2", "available": [10, 14], "slope": 2, "baselineLimit": 14 },
+        { "id": "J3", "available": [6, 9], "slope": 1, "baselineLimit": 9 }
+      ],
+      "windows": [
+        {
+          "id": "W-W2-noon-margin",
+          "cap": 18,
+          "issueAt": 9,
+          "start": 12,
+          "end": 13
+        },
+        {
+          "id": "W-W2-after-tight",
+          "cap": 15,
+          "issueAt": 12,
+          "start": 15,
+          "end": 16,
+          "safetyMargin": 0
+        }
+      ]
+    }
+  ]
+}

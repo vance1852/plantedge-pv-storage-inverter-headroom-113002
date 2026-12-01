@@ -1,0 +1,20 @@
+{
+  "name": "factory-pv-feeder-ramp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "工厂合成屋顶光伏：馈线窗口限发斜率、储能接纳与电量归因的本地设备联调（Node.js 标准库）",
+  "engines": {
+    "node": ">=24.22.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "input": "node input.mjs",
+    "ledger": "node src/cli.mjs ledger",
+    "reconcile": "node src/cli.mjs reconcile",
+    "plan": "node src/cli.mjs plan",
+    "link": "node src/cli.mjs link",
+    "demo": "node src/link-demo.mjs --fast"
+  },
+  "license": "UNLICENSED"
+}
